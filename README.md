@@ -1,10 +1,10 @@
 # Deep Q-Network (DQN) on CartPole
 
 ## Project Overview
-This project implements a **Deep Q-Network (DQN)** reinforcement learning algorithm to solve the CartPole-v1 environment from OpenAI Gym. In this environment, a pole is attached to a cart moving on a frictionless track. The goal is to prevent the pole from falling over by controlling the cart's movement (left or right). The agent receives a reward of +1 for each timestep the pole remains upright, and the episode ends when the pole is more than 15 degrees from vertical or the cart moves outside the display boundaries.
+This project applies a **Deep Q-Network (DQN)**, a reinforcement learning algorithm, to the CartPole-v1 environment from OpenAI Gym. In this environment, a pole is attached to a cart moving on a frictionless track. The goal is to prevent the pole from falling over by controlling the cart's movement (left or right). The agent receives a reward of +1 for each timestep the pole remains upright, and the episode ends when the pole is more than 12 degrees from vertical or the cart moves outside the display boundaries.
 
 **NOTE:** The implementation and training process are documented in the Jupyter Notebook located at
-`notebooks/DQN_CartPole.ipynb`
+[`notebooks/DQN-CartPole.ipynb`](notebooks/DQN-CartPole.ipynb). Its last line calls `visualize_agent`, which is not defined in the notebook, so it stops with an error after training.
 
 ## Mathematical Background
 The DQN algorithm combines Q-learning with deep neural networks to approximate the action-value function. It addresses the instability issues of using neural networks in reinforcement learning through:
@@ -48,25 +48,22 @@ The agent maintains two identical networks:
 5. Training continues until the agent achieves an average score of 195+ over 100 consecutive episodes
 
 ## Results
-The DQN agent successfully solves the CartPole-v1 environment, learning to balance the pole for extended periods. Training progress shows:
+Training stopped after 193 episodes, when the average score over the last 100 episodes reached 195. Single episodes scored up to 295.
 
-- Initial random policy yielding low scores (<50)
-- Rapid improvement as the agent learns effective control strategies
-- Convergence to near-maximum scores (200) as training progresses
-- Gradually decreasing exploration rate as the agent becomes more confident
+**This does not solve CartPole-v1.** An average of 195 is the target for the older CartPole-v0, where an episode ends at 200 steps. CartPole-v1 runs for up to 500 steps and is usually counted as solved at an average of 475. The agent clearly learned to balance the pole, but it was not trained or tested to that level. Earlier versions of this README said it solved the environment.
 
 ### Training Visualization
-
-The training progress plot demonstrates the agent's learning curve, showing initial instability followed by steady improvement and eventual convergence to high performance.
 
 ![Training Progress](results/train.png)
 
 ## Key Takeaways
-- DQN solves CartPole through trial-and-error learning.
-- The target network stabilizes Q-value estimates.
-- Experience replay improves sample efficiency.
-- ε-greedy policy balances exploration and exploitation.
+- The score rose quickly after about 55 episodes, once exploration had dropped to its minimum.
+- Scores still varied a lot between episodes, so the 100-episode average says more than any single score.
 
 ## References
 - [CartPole-v1 Environment](https://www.gymlibrary.dev/environments/classic_control/cart_pole/)
 - Mnih, V., Kavukcuoglu, K., Silver, D., et al. (2015). [Human-level control through deep reinforcement learning](https://www.nature.com/articles/nature14236).
+
+## License
+
+[MIT](LICENSE)
